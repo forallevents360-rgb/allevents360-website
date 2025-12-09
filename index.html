@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AllEvents 360 — 360 Photobooth Rental</title>
+  <meta name="description" content="AllEvents 360 LLC — premium 360 video photobooth rental. $180/hr — 2 hour minimum. Book now!" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ff6b6b;
+      --muted:#9aa4b2;
+      --white:#f7fafc;
+      --glass: rgba(255,255,255,0.03);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #071026 0%, #071122 100%);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .container{max-width:1100px;margin:36px auto;padding:24px;}
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;
+    }
+    .brand{
+      display:flex;gap:14px;align-items:center;
+    }
+    .logo{
+      width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffb86b);
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#081020;font-size:20px;box-shadow:0 6px 20px rgba(255,107,107,0.12);
+    }
+    .brand h1{margin:0;font-size:20px;letter-spacing:0.2px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:22px;border-radius:14px;box-shadow: 0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);
+    }
+    .tag{display:inline-block;background:rgba(255,255,255,0.04);padding:6px 10px;border-radius:999px;color:var(--muted);font-weight:600;font-size:13px;margin-bottom:10px;}
+    h2{margin:6px 0 10px 0;font-size:28px}
+    .lead{color:var(--muted);margin-bottom:16px}
+    .price{
+      display:flex;gap:12px;align-items:baseline;margin-bottom:12px;
+    }
+    .price .rate{font-size:28px;font-weight:800;color:var(--white)}
+    .price .per{color:var(--muted);font-weight:700}
+    .minnote{color:var(--muted);font-size:14px}
+    .cta{
+      display:flex;gap:10px;margin-top:12px;
+    }
+    .btn{
+      background:var(--accent);border:none;padding:12px 16px;border-radius:10px;color:#081020;font-weight:700;cursor:pointer;
+      box-shadow:0 8px 26px rgba(255,107,107,0.12);
+    }
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white)}
+    .features{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .feature{background:var(--glass);padding:8px 10px;border-radius:8px;font-size:13px;color:var(--muted)}
+    /* booking card */
+    .booking small{color:var(--muted)}
+    .form-row{display:flex;gap:10px}
+    .input, .textarea, .select{
+      width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);
+      background:transparent;color:var(--white);outline:none;font-size:14px;
+    }
+    .input::placeholder{color:rgba(255,255,255,0.35)}
+    .textarea{min-height:120px;resize:vertical;padding-top:12px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    /* gallery */
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+    .gallery-grid img{width:100%;height:150px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; }
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .gallery-grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:10px}
+      nav{width:100%;display:flex;justify-content:flex-end}
+    }
+    footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center;}
+    .muted-link{color:var(--muted);text-decoration:none}
+    .small{font-size:13px;color:var(--muted)}
+    .success{background:linear-gradient(90deg,#14b8a6,#06b6d4);padding:12px;border-radius:10px;color:#001;display:none;font-weight:700}
+    .error{background:#ff4d6d;padding:10px;border-radius:10px;color:#fff;display:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">360</div>
+        <div>
+          <h1>AllEvents 360, LLC</h1>
+          <p class="small">Premium 360° video photobooth rental</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#pricing">Pricing</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="https://instagram.com/allevents360" target="_blank" rel="noopener" class="muted-link">@allevents360</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card">
+          <span class="tag">360° Video Booth</span>
+          <h2>Make your event unforgettable</h2>
+          <p class="lead">AllEvents 360 provides a premium 360 video photobooth experience — perfect for weddings, corporate events, graduations, and private parties. Fast setup, professional attendants, and instant shareable video.</p>
+
+          <div class="price">
+            <div class="rate">$180</div>
+            <div class="per">per hour</div>
+          </div>
+          <div class="minnote">2 hour minimum — <strong>$360 minimum</strong></div>
+
+          <div class="features" aria-hidden>
+            <div class="feature">On-site attendant</div>
+            <div class="feature">Instant social sharing</div>
+            <div class="feature">Custom overlays</div>
+            <div class="feature">Full HD video</div>
+          </div>
+
+          <div class="cta">
+            <button class="btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+            <a class="btn ghost" href="#gallery">See Gallery</a>
+          </div>
+        </div>
+
+        <aside class="card booking" aria-labelledby="booking-title">
+          <h3 id="booking-title" style="margin:0 0 8px 0">Quick Booking</h3>
+          <small>Fill this form and we'll email you back with availability and a quote.</small>
+
+          <div style="height:12px"></div>
+          <form id="bookingForm" onsubmit="return handleBooking(event)">
+            <div class="grid-2">
+              <input class="input" id="name" name="name" placeholder="Full name" required>
+              <input class="input" id="email" type="email" name="email" placeholder="Email" required>
+            </div>
+
+            <div style="height:10px"></div>
+            <div class="grid-2">
+              <input class="input" id="phone" name="phone" placeholder="Phone" required>
+              <input class="input" id="date" name="date" placeholder="Event date (e.g. 2025-12-31)" required>
+            </div>
+
+            <div style="height:10px"></div>
+            <div class="form-row">
+              <select id="hours" class="select" required>
+                <option value="">Hours required</option>
+                <option value="2">2 hours (minimum)</option>
+                <option value="3">3 hours</option>
+                <option value="4">4 hours</option>
+                <option value="5">5 hours</option>
+              </select>
+            </div>
+
+            <div style="height:10px"></div>
+            <textarea id="message" class="textarea" placeholder="Tell us about your event (venue, expected guests, special requests)"></textarea>
+
+            <div style="height:12px"></div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" type="submit">Request Availability</button>
+              <button type="button" class="btn ghost" onclick="mailtoBooking()">Email Us</button>
+            </div>
+
+            <div style="height:12px"></div>
+            <div id="formFeedback" class="success">Thanks — your request has been prepared. You will be directed to your email client.</div>
+            <div id="formError" class="error">Please complete all required fields correctly.</div>
+          </form>
+
+          <div style="height:14px"></div>
+          <div class="small">Questions? DM us on Instagram: <a href="https://instagram.com/allevents360" target="_blank" class="muted-link">@allevents360</a></div>
+        </aside>
+      </section>
+
+      <section id="pricing" class="card" style="margin-bottom:18px">
+        <h3 style="margin-top:0">Pricing & Details</h3>
+        <p class="small">Rate: <strong>$180 / hour</strong> — <strong>2 hour minimum</strong>. Minimum charge: <strong>$360</strong>.</p>
+        <ul class="small" style="padding-left:18px;color:var(--muted)">
+          <li>Setup & teardown included (within a reasonable window)</li>
+          <li>On-site attendant and equipment included</li>
+          <li>Custom overlays and instant sharing (text/email/social)</li>
+          <li>Travel fees may apply for locations outside service area — we'll confirm on inquiry</li>
+        </ul>
+      </section>
+
+      <section id="gallery" class="card">
+        <h3 style="margin-top:0">Gallery</h3>
+        <p class="small">Click any image to enlarge. Replace these sample images with your own 360 captures for best results.</p>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="Event gallery photo 1" loading="lazy" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1520975917905-1bedf4a5f4c9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="Event gallery photo 2" loading="lazy" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1515165562835-c18a6b2f4c9b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3" alt="Event gallery photo 3" loading="lazy" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4" alt="Event gallery photo 4" loading="lazy" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1543936594-2f2c5fc39f5a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5" alt="Event gallery photo 5" loading="lazy" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6" alt="Event gallery photo 6" loading="lazy" onclick="openLightbox(this)">
+        </div>
+
+        <!-- Lightbox -->
+        <div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.9);z-index:1200;align-items:center;justify-content:center;padding:20px">
+          <img id="lightboxImg" src="" alt="enlarged" style="max-width:92%;max-height:86%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,0.6)" onclick="closeLightbox()" />
+        </div>
+
+        <div style="height:12px"></div>
+        <p class="small">Image sources (copy these direct links if you want them):</p>
+        <ul class="small" style="color:var(--muted)">
+          <li>https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1</li>
+          <li>https://images.unsplash.com/photo-1520975917905-1bedf4a5f4c9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2</li>
+          <li>https://images.unsplash.com/photo-1515165562835-c18a6b2f4c9b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3</li>
+          <li>https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4</li>
+          <li>https://images.unsplash.com/photo-1543936594-2f2c5fc39f5a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5</li>
+          <li>https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6</li>
+        </ul>
+      </section>
+
+      <section id="contact" class="card" style="margin-top:18px">
+        <h3 style="margin-top:0">Contact Us</h3>
+        <p class="small">AllEvents 360, LLC — DM on Instagram or email us for more info & custom quotes.</p>
+
+        <p class="small">
+          Instagram: <a href="https://instagram.com/allevents360" target="_blank" class="muted-link">@allevents360</a><br>
+          Email: <a href="mailto:info@allevents360.com" class="muted-link">info@allevents360.com</a> (replace with your real email)
+        </p>
+
+        <div style="height:8px"></div>
+        <p class="small">Prefer phone? Add your number in the booking form and we'll call or text.</p>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <strong>AllEvents 360, LLC</strong> — 360° photobooth rentals • Rate: $180/hr • 2 hr minimum ($360)</div>
+      <div style="height:6px"></div>
+      <div class="small">If you want edits — colors, fonts, or add payment/Stripe integration — tell me what you want and I’ll update the code.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Basic booking handler: opens mailto with prefilled info as fallback (no backend)
+    function handleBooking(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const date = document.getElementById('date').value.trim();
+      const hours = document.getElementById('hours').value;
+      const msg = document.getElementById('message').value.trim();
+
+      const feedback = document.getElementById('formFeedback');
+      const ferr = document.getElementById('formError');
+      feedback.style.display = 'none'; ferr.style.display = 'none';
+
+      if(!name || !email || !phone || !date || !hours){
+        ferr.innerText = 'Please complete the required fields: name, email, phone, date, and hours.';
+        ferr.style.display = 'block';
+        return false;
+      }
+
+      // compute price
+      const rate = 180;
+      const total = rate * parseInt(hours,10);
+      const minimum = 360;
+      const payable = total < minimum ? minimum : total;
+
+      const subject = encodeURIComponent('Booking request — AllEvents 360');
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nEvent Date: ${date}\nHours: ${hours}\nEstimated Price: $${payable}\n\nMessage:\n${msg}`
+      );
+
+      // show a short success message, then open mailto
+      feedback.innerText = 'Preparing email to send…';
+      feedback.style.display = 'block';
+
+      // open user's email client with prefilled content
+      const mailto = `mailto:info@allevents360.com?subject=${subject}&body=${body}`;
+      setTimeout(()=> {
+        window.location.href = mailto;
+      }, 300);
+
+      return false;
+    }
+
+    function mailtoBooking(){
+      const subject = encodeURIComponent('Booking inquiry — AllEvents 360');
+      const body = encodeURIComponent('Hi AllEvents 360 — I am interested in booking. Please contact me with availability and a quote.\n\nThanks!');
+      window.location.href = `mailto:info@allevents360.com?subject=${subject}&body=${body}`;
+    }
+
+    // simple lightbox
+    function openLightbox(img){
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+    function closeLightbox(){
+      document.getElementById('lightbox').style.display = 'none';
+      document.getElementById('lightboxImg').src = '';
+    }
+
+    // keyboard esc to close lightbox
+    document.addEventListener('keydown', (e)=> {
+      if(e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
